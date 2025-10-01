@@ -45,7 +45,7 @@ contract DeployDiamond is Script {
         erc20Selectors[6] = ERC20Facet.allowance.selector;
         erc20Selectors[7] = ERC20Facet.approve.selector;
         erc20Selectors[8] = ERC20Facet.transferFrom.selector;
-        erc20Selectors[9] = ERC20Facet.mint.selector;
+        erc20Selectors[9] = ERC20Facet.updateTokenMetadata.selector;
 
         // Assign facet cuts
         facetCuts[0] = IDiamondCut.FacetCut({
@@ -68,10 +68,9 @@ contract DeployDiamond is Script {
 
         // Prepare initialization calldata for ERC20Facet
         bytes memory initCalldata = abi.encodeWithSignature(
-            "initializeERC20(string,string,uint8)",
+            "updateTokenMetadata(string,string)",
             "MyToken",
-            "MTK",
-            18
+            "MTK"
         );
 
         IDiamondCut(address(diamond)).diamondCut(

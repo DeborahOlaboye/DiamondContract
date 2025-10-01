@@ -13,6 +13,10 @@
   DiamondLoupeFacet deployed at: 0x2698f038d7B6F5E2b23a76E543C05155Ed25b5A1
   OwnershipFacet deployed at: 0xB10d7e63D61804C448F339fa41b0EBc12F13679a
   ERC20Facet deployed at: 0xa838986CDa493CE85615dC143d06bFb9Fe5f9744
+  TokenURIFacet deployed at: 0xdaE97900D4B184c5D2012dcdB658c008966466DD
+
+  ERC20Facet deployed at: 0xC7f2Cf4845C6db0e1a1e91ED41Bcd0FcC1b0E141
+  
 
 ## Setting up 1 EVM.
 

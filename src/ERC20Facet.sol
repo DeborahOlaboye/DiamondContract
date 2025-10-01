@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.14;
+pragma solidity ^0.8.0;
+
+import "./LibDiamond.sol";
 
 library ERC20Storage {
     struct Layout {
@@ -25,12 +27,11 @@ contract ERC20Facet {
     event Transfer(address indexed from, address indexed to, uint256 value);
     event Approval(address indexed owner, address indexed spender, uint256 value);
 
-    function initializeERC20(string memory name_, string memory symbol_, uint8 decimals_) external {
+    function updateTokenMetadata(string memory newName, string memory newSymbol) external {
+        LibDiamond.enforceIsContractOwner();
         ERC20Storage.Layout storage l = ERC20Storage.layout();
-        require(bytes(l.name).length == 0, "ERC20Facet: Already initialized");
-        l.name = name_;
-        l.symbol = symbol_;
-        l.decimals = decimals_;
+        l.name = newName;
+        l.symbol = newSymbol;
     }
 
     function name() external view returns (string memory) {
@@ -74,14 +75,6 @@ contract ERC20Facet {
         _spendAllowance(from, spender, amount);
         _transfer(from, to, amount);
         return true;
-    }
-
-    function mint(address to, uint256 amount) public {
-        require(to != address(0), "ERC20: Mint to the zero address");
-        ERC20Storage.Layout storage l = ERC20Storage.layout();
-        l.totalSupply += amount;
-        l.balances[to] += amount;
-        emit Transfer(address(0), to, amount);
     }
 
     function _transfer(address from, address to, uint256 amount) internal {
